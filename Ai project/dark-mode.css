@@ -1,0 +1,136 @@
+/* ==========================================================================
+   dark-mode.css — Non-intrusive Dark Mode Layer (Deep OLED Preset)
+   Strategy: Zero-specificity :where() inside @layer dark-theme
+   Safe to link AFTER your existing stylesheets without breaking layout or buttons.
+   ========================================================================== */
+
+@layer dark-theme {
+  :root {
+    --dm-bg: #000000;
+    --dm-surface: #111113;
+    --dm-surface-alt: #18181b;
+    --dm-text: #fafafa;
+    --dm-text-muted: #a1a1aa;
+    --dm-border: #27272a;
+    --dm-accent: #3b82f6;
+    --dm-code-bg: #09090b;
+  }
+
+  /* Manual theme toggle via [data-theme="dark"] or .dark */
+  :where(html[data-theme="dark"], html.dark) {
+    color-scheme: dark;
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(body) {
+    background-color: var(--dm-bg);
+    color: var(--dm-text);
+    transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(header, nav, article, aside, footer, blockquote, .card, .panel, .box, .table-shell) {
+    background-color: var(--dm-surface);
+    color: var(--dm-text);
+    border-color: var(--dm-border);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(h1, h2, h3, h4, h5, h6, strong, b) {
+    color: var(--dm-text);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(p, li, dd, dt, label, small, figcaption, .lead) {
+    color: var(--dm-text-muted);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(a) {
+    color: var(--dm-accent);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(hr) {
+    border-color: var(--dm-border);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(pre, code, kbd, samp) {
+    background-color: var(--dm-code-bg);
+    color: var(--dm-text);
+    border-color: var(--dm-border);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(table, thead, tbody, tr, th, td) {
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(thead, th) {
+    background-color: var(--dm-surface-alt);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(input, textarea, select) {
+    background-color: var(--dm-code-bg);
+    color: var(--dm-text);
+    border-color: var(--dm-border);
+  }
+
+  :where(html[data-theme="dark"], html.dark) :where(img:not([src$=".svg"])) {
+    filter: brightness(0.92) contrast(1.04);
+  }
+
+  /* Automatic OS dark-mode preference */
+  @media (prefers-color-scheme: dark) {
+    :where(html:not([data-theme="light"]):not(.light)) {
+      color-scheme: dark;
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(body) {
+      background-color: var(--dm-bg);
+      color: var(--dm-text);
+      transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(header, nav, article, aside, footer, blockquote, .card, .panel, .box, .table-shell) {
+      background-color: var(--dm-surface);
+      color: var(--dm-text);
+      border-color: var(--dm-border);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(h1, h2, h3, h4, h5, h6, strong, b) {
+      color: var(--dm-text);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(p, li, dd, dt, label, small, figcaption, .lead) {
+      color: var(--dm-text-muted);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(a) {
+      color: var(--dm-accent);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(hr) {
+      border-color: var(--dm-border);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(pre, code, kbd, samp) {
+      background-color: var(--dm-code-bg);
+      color: var(--dm-text);
+      border-color: var(--dm-border);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(table, thead, tbody, tr, th, td) {
+      border-color: var(--dm-border);
+      color: var(--dm-text);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(thead, th) {
+      background-color: var(--dm-surface-alt);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(input, textarea, select) {
+      background-color: var(--dm-code-bg);
+      color: var(--dm-text);
+      border-color: var(--dm-border);
+    }
+
+    :where(html:not([data-theme="light"]):not(.light)) :where(img:not([src$=".svg"])) {
+      filter: brightness(0.92) contrast(1.04);
+    }
+  }
+}
